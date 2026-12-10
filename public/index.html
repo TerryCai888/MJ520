@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="theme-color" content="#071910" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <title>惠州麻将</title>
+    <link rel="stylesheet" href="/style.css" />
+  </head>
+  <body>
+    <div id="toast" role="status"></div>
+    <section id="gate">
+      <div class="gate-card">
+        <p class="eyebrow">广东朋友局</p>
+        <h1>惠州麻将</h1>
+        <p class="lead">136 张牌，翻鬼，买 4 马。把房间号发给朋友，用手机浏览器就能一起打。</p>
+        <label>
+          昵称
+          <input id="nick" maxlength="8" placeholder="例如 小明" autocomplete="nickname" />
+        </label>
+        <button id="create" class="primary" type="button">创建房间</button>
+        <div class="join-row">
+          <label>
+            房间号
+            <input id="code" maxlength="4" placeholder="4 位" autocapitalize="characters" />
+          </label>
+          <button id="join" type="button">加入</button>
+        </div>
+        <p class="hint">不足 4 人也可以开始，空位由电脑补上。横屏看牌更舒服。</p>
+        <button id="show-rules" class="texty" type="button">查看本局规则</button>
+      </div>
+    </section>
+    <section id="stage" hidden></section>
+    <section id="rules" hidden>
+      <div class="sheet">
+        <header class="sheet-bar">
+          <h2>本局规则</h2>
+          <button id="close-rules" type="button">关闭</button>
+        </header>
+        <div class="sheet-body">
+          <p>
+            惠州麻将各地、各平台并不完全一样。本朋友局选定一套能打完的规则，计分比例对齐惠州庄常见倍数，并写明和传统牌桌不一样的地方。它不是「唯一官方规则」。
+          </p>
+          <h3>选定的变体</h3>
+          <p>
+            叫「惠州朋友局 · 翻鬼买马」。牌型倍数按惠州本地赛事和聚闲惠州麻将的常见档：鸡胡 1、杂色 2、碰碰胡 3、清一色一档 5、大哥一档 8、十三幺一档 13。分数用聚闲的尺子，1 倍 = 3 分，这样杠分才对得上。
+          </p>
+          <h3>牌</h3>
+          <p>136 张：万、筒、条各 1–9，东南西北中发白，每种 4 张。没有花牌。传统惠州庄多打 144 张，带春夏秋冬梅兰竹菊；那些桌没有鬼。本局为了翻鬼，改用广东翻鬼常见的 136 张、无花。</p>
+          <h3>行牌</h3>
+          <p>4 人，逆时针。庄家 14 张先打，闲家 13 张。可碰、可杠（明杠、暗杠、补杠），不可吃。惠州庄主流是不能吃的。鬼牌不能碰、不能杠。打出去的鬼，别人不能碰、杠、胡。</p>
+          <h3>翻鬼</h3>
+          <p>开局从牌墙尾翻一张，它的下一张是鬼。数牌 1 到 9 循环，东到北循环，中发白循环。例如翻开五万，鬼是六万；翻开九万，鬼是一万；翻开北，鬼是东；翻开白，鬼是中。四张鬼都能当任何牌。手里一张鬼都没有叫无鬼，胡牌分再乘 2。四张鬼凑不成别的牌型时可以直接胡，按鸡胡计，名叫四鬼。传统惠州庄没有鬼，这是广东牌桌常加的规则，本局默认打开。</p>
+          <h3>怎么胡</h3>
+          <p>四面子一对将、七对、十三幺都能胡。乱将，不要求边张卡张。鸡胡只能自摸或抢杠，不能点炮。杂色及以上可以点炮。抢杠只抢补杠（碰过再加杠），被抢的人包三家，这杠不计分。十三幺抢暗杠、明杠，有的惠州桌会这么打，本局没做。一炮多响时，十三幺优先，否则逆时针里离点炮者近的先胡。过胡后，直到自己再摸牌，不能再点炮胡，仍可自摸。</p>
+          <h3>番型</h3>
+          <p>只取最高一种，不叠番。无鬼和中马是乘数，不另算一种番。</p>
+          <table>
+            <thead>
+              <tr><th>牌型</th><th>倍</th><th>分</th><th>说明</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>鸡胡</td><td>1</td><td>3</td><td>没有下面这些牌型。只能自摸或抢杠。</td></tr>
+              <tr><td>七对</td><td>2</td><td>6</td><td>普通七对。本地倍率表常不单列，本局按杂色同级补上。</td></tr>
+              <tr><td>杂色</td><td>2</td><td>6</td><td>一门数牌加字牌，而且不是碰碰胡或七对。</td></tr>
+              <tr><td>碰碰胡</td><td>3</td><td>9</td><td>四副刻子（含杠）加一对。</td></tr>
+              <tr><td>清一色</td><td>5</td><td>15</td><td>一门数牌的平胡，有碰或明杠。</td></tr>
+              <tr><td>杂碰</td><td>5</td><td>15</td><td>混一色的碰碰胡。</td></tr>
+              <tr><td>杂七对</td><td>5</td><td>15</td><td>一门数牌加字牌的七对。</td></tr>
+              <tr><td>杂幺九</td><td>5</td><td>15</td><td>两门及以上的幺九加字牌，碰碰胡。</td></tr>
+              <tr><td>清碰</td><td>8</td><td>24</td><td>清一色碰碰胡。惠州叫大哥。</td></tr>
+              <tr><td>清七对</td><td>8</td><td>24</td><td>清一色七对。也归大哥。</td></tr>
+              <tr><td>清幺九</td><td>8</td><td>24</td><td>一门幺九加字牌的碰碰胡，必须有幺九。</td></tr>
+              <tr><td>门清清一色</td><td>8</td><td>24</td><td>没有碰、明杠、补杠的清一色平胡。暗杠仍算门清。</td></tr>
+              <tr><td>十三幺</td><td>13</td><td>39</td><td>一九万筒条加七种字牌，其中一种成对。</td></tr>
+              <tr><td>字一色</td><td>13</td><td>39</td><td>全部是字牌。聚闲把字一色放在十三幺这一档。</td></tr>
+              <tr><td>全幺九</td><td>13</td><td>39</td><td>全部是一和九的碰碰胡。</td></tr>
+            </tbody>
+          </table>
+          <h3>怎么付钱</h3>
+          <p>每一份 = 牌型分 ×（无鬼则 2，否则 1）×（中马数 + 1）。自摸：三家各付一份。点炮：点炮者付一份。抢杠：补杠的人付三份。杠上开花会在结算里标出来，惠州倍率表没有单独加番，本局不加。</p>
+          <h3>买马</h3>
+          <p>固定买 4 匹，开局从牌墙尾留出，谁也不摸，胡了才翻。传统惠州庄常由庄家选 0、2、4、6、8 匹，平台上还有 6 到 20 匹；本局固定 4 匹。只算落在胡牌者身上的马。中 0 匹乘 1，中 1 匹乘 2，中 2 匹乘 3。</p>
+          <p>从庄家逆时针数：1、5、9、东、中是庄家；2、6、南、发是下家；3、7、西、白是对家；4、8、北是上家。有花的桌还会把春梅等算进马，本局没有花。</p>
+          <h3>杠</h3>
+          <p>有人胡了才结杠，流局不计。明杠：放杠的人付 3 分。补杠：其余每家 1 分。暗杠：其余每家 2 分。杠分不跟马、也不跟无鬼。聚闲有的公式把杠分乘进中马，飞鸟牌桌还有另一套「杠跟马」，两套对不上，本局杠分分开算。</p>
+          <h3>庄家</h3>
+          <p>第一局房主坐庄。谁胡谁做下一局庄。流局庄家连庄。</p>
+          <h3>和别的桌不一样的地方</h3>
+          <ul>
+            <li>传统惠州庄：144 张带花、无鬼、可买马、多半不能吃。本局无花、有翻鬼。</li>
+            <li>深圳东莞推倒胡：常常只能自摸。本局鸡胡不能点炮，大牌可以点炮。</li>
+            <li>普通七对的 2 倍是本局补上的，因为牌型允许七对，但惠州倍率表通常只写了杂七对和清七对。</li>
+            <li>没有豪华七对、没有花分、没有十二张落地包牌、没有大哥喊包。</li>
+            <li>十三幺不能抢暗杠和明杠。</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+    <script src="/app.js"></script>
+  </body>
+</html>
